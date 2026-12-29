@@ -36,6 +36,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test "$(git rev-parse "$PATCH_SHA^")" = "$BASE_SHA"
+          git branch main "$BASE_SHA"
           git log -1 --format='Tested %H (%P)'
           node --version
           npm --version
